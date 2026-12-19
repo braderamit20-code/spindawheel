@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Santa Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../spin-wheel/config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div>
+      <h1>🎄 SECRET SANTA</h1>
+      <p>Administrator Dashboard</p>
+    </div>
+
+    <button id="logoutBtn" class="logout hidden">
+      LOGOUT
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-card">
+
+      <div class="gift">🎁</div>
+
+      <h2>ADMIN LOGIN</h2>
+      <p>Welcome back, Administrator!</p>
+
+      <form id="loginForm">
+
+        <label>Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Admin email"
+          required
+        >
+
+        <label>Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Admin password"
+          required
+        >
+
+        <button type="submit" id="loginBtn">
+          LOGIN
+        </button>
+
+      </form>
+
+      <p id="loginMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden">
+
+      <div class="welcome">
+        <div>
+          <h2>Welcome, Admin! 🎅</h2>
+          <p>Manage your Secret Santa raffle here.</p>
+        </div>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="stats">
+
+        <div class="stat-card">
+          <span>👥</span>
+          <h3 id="totalParticipants">0</h3>
+          <p>Participants</p>
+        </div>
+
+        <div class="stat-card">
+          <span>🔑</span>
+          <h3 id="totalCodes">0</h3>
+          <p>Codes Claimed</p>
+        </div>
+
+        <div class="stat-card">
+          <span>🎡</span>
+          <h3 id="totalSpun">0</h3>
+          <p>Users Spun</p>
+        </div>
+
+        <div class="stat-card">
+          <span>⏳</span>
+          <h3 id="notSpun">0</h3>
+          <p>Codes Not Spun</p>
+        </div>
+
+      </div>
+
+      <!-- ADD PARTICIPANT -->
+      <section class="panel">
+
+        <h2>➕ Add Participant</h2>
+
+        <form id="addForm" class="add-form">
+
+          <div>
+            <label>Participant Number</label>
+            <input
+              type="number"
+              id="participantNumber"
+              min="1"
+              max="17"
+              placeholder="1 - 17"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Participant Name</label>
+            <input
+              type="text"
+              id="participantName"
+              placeholder="Enter name"
+              maxlength="100"
+              required
+            >
+          </div>
+
+          <button type="submit" id="addBtn">
+            ADD PARTICIPANT
+          </button>
+
+        </form>
+
+        <p id="addMessage" class="message"></p>
+
+      </section>
+
+      <!-- PARTICIPANTS -->
+      <section class="panel">
+
+        <div class="panel-heading">
+          <h2>👥 Participants</h2>
+          <button id="refreshBtn" class="small-btn">
+            ↻ REFRESH
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Number</th>
+                <th>Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="participantList">
+              <tr>
+                <td colspan="3">Loading participants...</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </section>
+
+
+      <!-- CODE STATUS -->
+      <section class="panel">
+
+        <h2>🔑 Code Status</h2>
+
+        <div class="table-wrapper">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Status</th>
+                <th>Assigned Number</th>
+                <th>Assigned Name</th>
+              </tr>
+            </thead>
+
+            <tbody id="codeList">
+              <tr>
+                <td colspan="4">Loading codes...</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </section>
+
+      <p id="dashboardMessage" class="message"></p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    🎄 Secret Santa Raffle System 🎄
+  </footer>
+
+</body>
+</html>

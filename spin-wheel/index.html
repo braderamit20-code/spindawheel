@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Santa - Spin the Wheel</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+    <div class="decoration">🎄 ✨ 🎄</div>
+    <h1>SECRET SANTA</h1>
+    <p class="subtitle">Spin, Scratch and Reveal!</p>
+
+    <section id="loginSection" class="panel">
+      <h2>ENTER YOUR SECRET CODE</h2>
+      <input
+        type="text"
+        id="codeInput"
+        placeholder="ENTER YOUR CODE"
+        maxlength="10"
+        autocomplete="off"
+      >
+      <button id="enterBtn">ENTER 🎁</button>
+    </section>
+
+    <section id="wheelSection" class="panel hidden">
+      <h2>YOUR NUMBER WHEEL</h2>
+
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <div id="wheel">
+          <canvas id="wheelCanvas" width="600" height="600"></canvas>
+        </div>
+      </div>
+
+      <button id="spinBtn">🎡 SPIN THE WHEEL</button>
+      <h2 id="numberResult"></h2>
+
+      <section id="scratchSection" class="hidden">
+        <h2>🎁 SCRATCH TO REVEAL 🎁</h2>
+        <p>Scratch the card to discover your name!</p>
+
+        <div class="scratch-card">
+          <div id="answer">Your name is waiting...</div>
+          <canvas id="scratchCanvas" width="600" height="300"></canvas>
+        </div>
+
+        <p class="hint">Use your finger or mouse to scratch.</p>
+      </section>
+    </section>
+
+    <div id="message"></div>
+    <footer>✨ Merry Christmas! ✨</footer>
+  </main>
+
+</body>
+</html>

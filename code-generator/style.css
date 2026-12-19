@@ -1,0 +1,115 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(145deg, #073b29, #125c3a, #071f18);
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 25px;
+  text-align: center;
+  background: rgba(10, 38, 27, .95);
+  border: 2px solid #e7c66a;
+  border-radius: 25px;
+  box-shadow: 0 15px 45px #0008;
+}
+
+.gift {
+  font-size: 75px;
+  margin: 10px;
+}
+
+.snow {
+  color: #ffe69a;
+  font-size: 23px;
+}
+
+h1 {
+  color: #ffdc77;
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+h2 {
+  color: #f5d47a;
+}
+
+.subtitle {
+  color: #ddd;
+  margin-bottom: 35px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #d52f3d;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.gold-btn {
+  background: #e1b948;
+  color: #173525;
+}
+
+.code-display {
+  padding: 22px 10px;
+  margin: 20px 0;
+  background: #061c13;
+  color: #ffdb71;
+  border: 1px dashed #e7c66a;
+  border-radius: 12px;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none;
+}
+
+#message {
+  min-height: 35px;
+  margin-top: 20px;
+  color: #ffdc77;
+  line-height: 1.5;
+}
+
+footer {
+  margin-top: 30px;
+  color: #d6c58c;
+  font-size: 13px;
+}

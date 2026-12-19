@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Santa - Get Your Code</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <div class="snow">❄️ ✨ ❄️</div>
+    <div class="gift">🎁</div>
+
+    <h1>SECRET SANTA</h1>
+    <p class="subtitle">Your Christmas surprise awaits!</p>
+
+    <section id="startSection">
+      <h2>Get Your Secret Code</h2>
+      <p>Only 17 unique codes are available.</p>
+      <button id="generateBtn">GET MY CODE</button>
+    </section>
+
+    <section id="codeSection" class="hidden">
+      <h2>Your Personal Code</h2>
+      <div id="generatedCode" class="code-display">--------</div>
+      <button id="copyBtn" class="gold-btn">COPY CODE</button>
+      <button id="proceedBtn">PROCEED TO SPIN THE WHEEL 🎡</button>
+    </section>
+
+    <div id="message"></div>
+    <footer>🎄 Merry Christmas! 🎄</footer>
+  </main>
+</body>
+</html>
